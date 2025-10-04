@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="onepiece_survey/one-piece-png-hd-logo-skull-head-pnuo-removebg-preview.png" type="image/x-icon">
+    <title>The Pirate King's Survey</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the theme */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        .op-font {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Stylized background using a placeholder image that sets a dramatic, adventurous scene */
+        /* NOTE: You can replace this URL with a real One Piece image of your choice! */
+        .op-background {
+            background-image: url('onepiece_survey/one-piece-icegif-12.gif'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Custom scrollbar for a nicer look in case the form is longer */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #f59e0b; /* Amber/Gold */
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Custom input focus styling */
+        input:focus, select:focus, textarea:focus {
+            border-color: #f59e0b !important; /* Tailwind amber-500 */
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.5);
+            outline: none;
+        }
+    </style>
+</head>
+<!-- Apply the One Piece theme to the body -->
+<body class="op-font op-background min-h-screen p-4 sm:p-8 flex items-center justify-center custom-scrollbar">
+    
+    <!-- GLOBAL PAGE HEADER (FIXED at Top) -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-black/80 backdrop-blur-md border-b border-amber-600 shadow-xl">
+        <!-- MODIFIED: Removed max-w-7xl and mx-auto from the inner div for full edge-to-edge width -->
+        <!-- Added px-4 sm:px-8 for padding from the screen edges -->
+        <div class="px-4 sm:px-8 flex justify-between items-center h-16 w-full">
+            <!-- Logo & Site Title -->
+            <div class="flex items-center space-x-3">
+                <!-- Custom Compass Rose SVG Logo (Fits the Grand Line theme) -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-amber-500 transform rotate-45" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polygon points="12 2 15 7 12 22 9 7 12 2" fill="currentColor" stroke="none"/>
+                    <line x1="2" y1="12" x2="7" y2="12"/>
+                    <line x1="17" y1="12" x2="22" y2="12"/>
+                </svg>
+                <!-- MODIFIED: Removed hidden sm:block to ensure title is always visible -->
+                <span class="text-2xl font-black text-white uppercase tracking-widest">
+                    Grand Line Log
+                </span>
+            </div>
+            <!-- Navigation Spot -->
+            <!-- MODIFIED: Removed hidden sm:block to ensure link is always visible -->
+            <nav>
+                <a href="#" class="text-white/80 hover:text-amber-500 transition duration-200 text-sm font-medium">Nakama Poll</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Form Container: Semi-transparent card with a blurred background -->
+    <!-- Added mt-20 (Margin Top) to push the content below the fixed header -->
+    <div class="w-full max-w-4xl p-6 sm:p-10 bg-black/40 backdrop-blur-sm rounded-2xl shadow-2xl border border-white/20 mt-20">
+        
+        <!-- 1. SURVEY FORM CONTENT (Initially Visible) -->
+        <div id="survey-form-content">
+            
+            <!-- Header: Bold and thematic (Kept this for the card title) -->
+            <header class="text-center mb-10 border-b border-amber-500/50 pb-6">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-amber-500 drop-shadow-lg">
+                    The Pirate King's Survey
+                </h1>
+                <p class="mt-2 text-xl text-white/90 font-light italic">
+                    A Grand Line Poll for True Nakama
+                </p>
+            </header>
+
+            <!-- Form Start -->
+            <form class="space-y-8" id="one-piece-survey">
+                
+                <!-- Section 1: Personal Log (Private Data) -->
+                <div class="bg-black/50 p-6 rounded-xl border border-red-500/50">
+                    <h2 class="text-2xl font-bold text-white mb-4 flex items-center">
+                        <!-- Icon for Personal Information -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-red-500" viewBox="0 0 20 20" fill="currentColor">
+                          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" />
+                        </svg>
+                        Your Personal Log
+                    </h2>
+                    <!-- Personal Info Fields -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-white/80 mb-1">Full Name</label>
+                            <input type="text" id="name" class="w-full p-3 rounded-lg bg-white/10 text-white border border-white/20 transition duration-300" placeholder="Monkey D. Luffy" required>
+                        </div>
+                        <div>
+                            <label for="age" class="block text-sm font-medium text-white/80 mb-1">Age</label>
+                            <input type="number" id="age" class="w-full p-3 rounded-lg bg-white/10 text-white border border-white/20 transition duration-300" placeholder="19" min="1" max="150" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-white/80 mb-1">Email (For Bounties!)</label>
+                            <input type="email" id="email" class="w-full p-3 rounded-lg bg-white/10 text-white border border-white/20 transition duration-300" placeholder="luffy@strawhats.com" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: One Piece Crew Questionnaire -->
+                <div class="bg-black/50 p-6 rounded-xl border border-amber-500/50 space-y-6">
+                    <h2 class="text-2xl font-bold text-white flex items-center">
+                        <!-- Icon for Survey Questions -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 text-amber-500" viewBox="0 0 20 20" fill="currentColor">
+                          <path fill-rule="evenodd" d="M18.42 10.37L10 18.79l-8.42-8.42a6 6 0 118.49-8.49l.06.06.06-.06a6 6 0 118.49 8.49zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+                        </svg>
+                        New World Opinions
+                    </h2>
+
+                    <!-- Question 1: Favorite Straw Hat (Select Dropdown) -->
+                    <div>
+                        <label for="strawhat" class="block text-lg font-medium text-amber-300 mb-2">
+                            1. Which Straw Hat Pirate do you most resonate with?
+                        </label>
+                        <select id="strawhat" class="w-full p-3 rounded-lg bg-gray-800 text-white border border-white/20 transition duration-300 cursor-pointer" required>
+                            <option value="" disabled selected class="bg-gray-900/90">Choose your Nakama</option>
+                            <option value="luffy" class="bg-gray-800">Monkey D. Luffy (Captain)</option>
+                            <option value="zoro" class="bg-gray-800">Roronoa Zoro (Swordsman)</option>
+                            <option value="nami" class="bg-gray-800">Nami (Navigator)</option>
+                            <option value="usopp" class="bg-gray-800">Usopp (Sniper)</option>
+                            <option value="sanji" class="bg-gray-800">Vinsmoke Sanji (Cook)</option>
+                            <option value="chopper" class="bg-gray-800">Tony Tony Chopper (Doctor)</option>
+                            <option value="robin" class="bg-gray-800">Nico Robin (Archeologist)</option>
+                            <option value="franky" class="bg-gray-800">Franky (Shipwright)</option>
+                            <option value="brook" class="bg-gray-800">Brook (Musician)</option>
+                            <option value="jinbe" class="bg-gray-800">Jinbe (Helmsman)</option>
+                        </select>
+                    </div>
+
+                    <!-- Question 2: Favorite Saga (Radio Buttons) - UPDATED TO INCLUDE ALL MAJOR SAGAS -->
+                    <div>
+                        <label class="block text-lg font-medium text-amber-300 mb-2">
+                            2. Which is the most legendary Saga overall?
+                        </label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <label class="inline-flex items-center text-white/90 p-2 bg-white/5 hover:bg-white/10 rounded-lg cursor-pointer transition">
+                                <input type="radio" name="favorite_saga" value="east_blue" class="form-radio text-red-500 border-gray-600 bg-gray-700 h-5 w-5 mr-2 cursor-pointer" required>
+                                East Blue Saga
+                            </label>
+                            <label class="inline-flex items-center text-white/90 p-2 bg-white/5 hover:bg-white/10 rounded-lg cursor-pointer transition">
+                                <input type="radio" name="favorite_saga" value="alabasta" class="form-radio text-red-500 border-gray-600 bg-gray-700 h-5 w-5 mr-2 cursor-pointer">
+                                Alabasta Saga
+                            </label>
+                            <label class="inline-flex items-center text-white/90 p-2 bg-white/5 hover:bg-white/10 rounded-lg cursor-pointer transition">
+                                <input type="radio" name="favorite_saga" value="sky_island" class="form-radio text-red-500 border-gray-600 bg-gray-700 h-5 w-5 mr-2 cursor-pointer">
+                                Sky Island Saga
+                            </label>
+                            <label class="inline-flex items-center text-white/90 p-2 bg-white/5 hover:bg-white/10 rounded-lg cursor-pointer transition">
+                                <input type="radio" name="favorite_saga" value="water_7" class="form-radio text-red-500 border-gray-600 bg-gray-700 h-5 w-5 mr-2 cursor-pointer">
+                                Water 7 Saga
+                            </label>
+                            <label class="inline-flex items-center text-white/90 p-2 bg-white/5 hover:bg-white/10 rounded-lg cursor-pointer transition">
+                                <input type="radio" name="favorite_saga" value="thriller_bark" class="form-radio text-red-500 border-gray-600 bg-gray-700 h-5 w-5 mr-2 cursor-pointer">
+                                Thriller Bark Saga
+                            </label>
+                            <label class="inline-flex items-center text-white/90 p-2 bg-white/5 hover:bg-white/10 rounded-lg cursor-pointer transition">
+                                <input type="radio" name="favorite_saga" value="summit_war" class="form-radio text-red-500 border-gray-600 bg-gray-700 h-5 w-5 mr-2 cursor-pointer">
+                                Summit War Saga
+                            </label>
+                            <label class="inline-flex items-center text-white/90 p-2 bg-white/5 hover:bg-white/10 rounded-lg cursor-pointer transition">
+                                <input type="radio" name="favorite_saga" value="fish_man_island" class="form-radio text-red-500 border-gray-600 bg-gray-700 h-5 w-5 mr-2 cursor-pointer">
+                                Fish-Man Island Saga
+                            </label>
+                            <label class="inline-flex items-center text-white/90 p-2 bg-white/5 hover:bg-white/10 rounded-lg cursor-pointer transition">
+                                <input type="radio" name="favorite_saga" value="dressrosa" class="form-radio text-red-500 border-gray-600 bg-gray-700 h-5 w-5 mr-2 cursor-pointer">
+                                Dressrosa Saga
+                            </label>
+                            <label class="inline-flex items-center text-white/90 p-2 bg-white/5 hover:bg-white/10 rounded-lg cursor-pointer transition">
+                                <input type="radio" name="favorite_saga" value="four_emperors" class="form-radio text-red-500 border-gray-600 bg-gray-700 h-5 w-5 mr-2 cursor-pointer">
+                                Four Emperors Saga
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 3: Favorite Devil Fruit (Text Input) -->
+                    <div>
+                        <label for="devil_fruit" class="block text-lg font-medium text-amber-300 mb-2">
+                            3. If you could eat any Devil Fruit, which power would you choose?
+                        </label>
+                        <input type="text" id="devil_fruit" class="w-full p-3 rounded-lg bg-white/10 text-white border border-white/20 transition duration-300" placeholder="e.g., Ope Ope no Mi, Pika Pika no Mi, Hito Hito no Mi Model: Nika" required>
+                    </div>
+
+                    <!-- Question 4: Open Ended (Textarea) -->
+                    <div>
+                        <label for="pinnacle_moment" class="block text-lg font-medium text-amber-300 mb-2">
+                            4. Describe your favorite moment or quote from the series (keep it short!):
+                        </label>
+                        <textarea id="pinnacle_moment" rows="3" class="w-full p-3 rounded-lg bg-white/10 text-white border border-white/20 transition duration-300" placeholder="The moment when..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- Submission Button: Stylized as a grand pirate action -->
+                <div class="pt-4 text-center">
+                    <button type="submit" class="w-full sm:w-auto px-10 py-4 bg-red-600 hover:bg-red-700 text-white text-xl font-bold uppercase tracking-wider rounded-full shadow-lg shadow-red-500/50 transition transform hover:scale-[1.02] active:scale-[0.98] border-2 border-amber-400">
+                        Set Sail & Submit!
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 2. THANK YOU PAGE CONTENT (Initially Hidden) -->
+        <div id="thank-you-content" class="hidden text-center py-20 px-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-amber-500 animate-pulse" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+            </svg>
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-white mt-6 mb-4 drop-shadow-lg">
+                Thank You, Nakama!
+            </h2>
+            <p class="text-xl text-amber-300 mb-8 font-light italic">
+                Your journey log has been safely recorded by the Log Pose.
+            </p>
+            <p class="text-lg text-white/80 max-w-lg mx-auto">
+                We appreciate you taking the time to share your opinions on the Grand Line and the Pirate King's path. May the wind always be at your back!
+            </p>
+            <!-- UPDATED: Button now calls resetSurveyAndReturn() -->
+            <button onclick="resetSurveyAndReturn()" class="mt-10 px-8 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-full transition transform hover:scale-105 active:scale-95 shadow-xl shadow-red-500/30">
+                Start a New Adventure
+            </button>
+        </div>
+        
+    </div>
+
+    <!-- Simple JavaScript for form handling and page transition and data logging -->
+    <script>
+        // Function to reset the form and return to the main survey page
+        function resetSurveyAndReturn() {
+            const form = document.querySelector('form');
+            const formContainer = document.getElementById('survey-form-content');
+            const thankYouContainer = document.getElementById('thank-you-content');
+
+            // 1. Reset all form fields to their default/empty state
+            form.reset(); 
+
+            // 2. Hide Thank You content
+            thankYouContainer.classList.add('hidden');
+            
+            // 3. Show the fresh form content
+            formContainer.classList.remove('hidden');
+
+            // 4. Scroll to the top of the container for a clean restart
+            window.scrollTo(0, 0); 
+        }
+
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const submitButton = form.querySelector('button[type="submit"]');
+            const formContainer = document.getElementById('survey-form-content');
+            const thankYouContainer = document.getElementById('thank-you-content');
+            
+            // --- DATA COLLECTION ---
+            const formData = {
+                name: form.querySelector('#name').value,
+                age: form.querySelector('#age').value,
+                email: form.querySelector('#email').value,
+                strawhat: form.querySelector('#strawhat').value,
+                favoriteSaga: form.querySelector('input[name="favorite_saga"]:checked')?.value || 'N/A',
+                devilFruit: form.querySelector('#devil_fruit').value,
+                pinnacleMoment: form.querySelector('#pinnacle_moment').value
+            };
+
+            // --- CONSOLE LOGGING ---
+            // MOVED LOGGING BEFORE SIMULATED DELAY to ensure it appears immediately
+            console.log('--- SURVEY LOG: New Nakama Submission ---');
+            console.log(formData);
+            console.log('-------------------------------------------');
+
+
+            // Disable button and show loading state
+            submitButton.disabled = true;
+            submitButton.textContent = 'Recording Log...';
+            submitButton.classList.remove('bg-red-600', 'hover:bg-red-700');
+            submitButton.classList.add('bg-gray-500');
+
+            // Removed the setTimeout delay to ensure the log is visible instantly.
+            // In a real application, the log would appear after the fetch/API call completes.
+            
+            // --- SERVER RESPONSE (Simulated Success) ---
+            // Restore button state
+            submitButton.textContent = 'Set Sail & Submit!';
+            submitButton.disabled = false;
+            submitButton.classList.remove('bg-gray-500');
+            submitButton.classList.add('bg-red-600', 'hover:bg-red-700');
+
+            // Hide the form content
+            formContainer.classList.add('hidden');
+            
+            // Show the Thank You content
+            thankYouContainer.classList.remove('hidden');
+            
+        });
+    </script>
+</body>
+</html>
